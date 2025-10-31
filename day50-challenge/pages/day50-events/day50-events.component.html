@@ -1,0 +1,76 @@
+<!-- events -->
+
+<h3 class="evntscls fade-up" #eventsTitle [class.animate-active]="visible[0]">Our Events</h3>
+<div class="container" #eventsVideo>
+    <div class="evntsimg fade-up" [class.animate-active]="visible[1]">
+        <iframe class="CarrBannrImg img-fluid w-100" src="https://www.youtube.com/embed/0fuoe8u4hEE?si=yqFGhrRWsFZB86Fl"
+            title="YouTube video" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen style="height: 70vh;"></iframe>
+    </div>
+</div>
+
+<div class="container" #eventsCarousel>
+    <div class="mrgbtcls fade-up" [class.animate-active]="visible[2]">
+        <owl-carousel-o [options]="customCareerOptions">
+            <!-- <ng-template carouselSlide>
+          <div class="evntsimg">
+            <img
+              src="	https://d3t1ql1vwawnhc.cloudfront.net/Vidhvaa_Website/sagayam/sagayam3.jpg"
+              class="CarrBannrImg img-fluid w-100"
+            />
+          </div>
+        </ng-template> -->
+            <ng-template carouselSlide>
+                <div class="evntsimg">
+                    <iframe class="CarrBannrImg img-fluid w-100" src="https://www.youtube.com/embed/WcsruEnqrW0"
+                        title="YouTube video" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+            </ng-template>
+
+            <ng-template carouselSlide>
+                <div class="evntsimg">
+                    <iframe class="CarrBannrImg img-fluid w-100"
+                        src="https://www.youtube.com/embed/YihA2_3tBbg?si=3FYvZSSy54GxSUSx" title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </ng-template>
+
+            <ng-template carouselSlide>
+                <div class="evntsimg">
+                    <!-- <img
+              src="https://d3t1ql1vwawnhc.cloudfront.net/Vidhvaa_Website/Gopinath/15.png"
+              class="CarrBannrImg img-fluid w-100"
+            /> -->
+                    <iframe class="CarrBannrImg img-fluid w-100"
+                        src="https://www.youtube.com/embed/0fuoe8u4hEE?si=yqFGhrRWsFZB86Fl" title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </ng-template>
+            <ng-template carouselSlide>
+                <div class="evntsimg">
+                    <iframe class="CarrBannrImg img-fluid w-100"
+                        src="https://www.youtube.com/embed/q19rfPoGmis?si=WDMef-cNjl1ObVRL" title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </ng-template>
+            <ng-template carouselSlide>
+                <div class="evntsimg">
+                    <iframe class="CarrBannrImg img-fluid w-100"
+                        src="https://www.youtube.com/embed/D3-gP0rwgL0?si=qrzOHmRyt7bwT92E" title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </ng-template>
+        </owl-carousel-o>
+    </div>
+</div>

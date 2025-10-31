@@ -1,0 +1,84 @@
+  @import '../../../plan-core/styles/day50-challenge/challenge-variables';
+  @import '../../../plan-core/styles/day50-challenge/challenge-mixins';
+
+  section,
+  .section {
+      padding: 60px 0;
+      scroll-margin-top: 90px;
+      overflow: clip;
+  }
+
+  .section-title {
+      text-align: center;
+      padding-bottom: 60px;
+      position: relative;
+  }
+
+  .section-title h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 15px;
+  }
+
+  .section-title p {
+      margin-bottom: 0;
+  }
+
+  .highlights {
+      font-size: 24px;
+      font-weight: 700;
+      color: $challenge-accent;
+      transition: color 0.3s ease;
+  }
+
+  .downloadcard .downloadcard-cta {
+      //   margin-top: 60px;
+      //   padding: 40px 30px;
+      //   //   background: linear-gradient(135deg, $challenge-surface, color-mix(in srgb, $challenge-surface, $challenge-accent 5%));
+      //   background: $challenge-surface;
+      //   border-radius: 20px;
+      //   border: 1px solid color-mix(in srgb, $challenge-accent, transparent 90%);
+      background: linear-gradient(135deg, $challenge-surface, color-mix(in srgb, $challenge-surface, $challenge-accent 3%));
+      border-radius: 24px;
+      padding: 50px 40px;
+      border: 1px solid color-mix(in srgb, $challenge-accent, transparent 85%);
+  }
+
+  .downloadcard .downloadcard-cta h4 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--heading-color);
+  }
+
+  .downloadcard .downloadcard-cta p {
+      font-size: 1rem;
+      color: color-mix(in srgb, $challenge-text, transparent 30%);
+      margin-bottom: 30px;
+  }
+
+  .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+  }
+
+  .scale-in {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.6s ease-out;
+  }
+
+  .animate-active {
+      opacity: 1 !important;
+      transform: translateY(0) scale(1) !important;
+  }
+
+
+  @media (max-width: 1199px) {
+
+      section,
+      .section {
+          scroll-margin-top: 66px;
+      }
+  }

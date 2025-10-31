@@ -1,0 +1,33 @@
+<div class="container my-5">
+  <h2 class="text-center mb-4 fw-bold fade-up accordion-header" #faqHeading [class.animate-active]="visible[0]">
+    {{ 'FAQ.TITLE' | translate }}
+  </h2>
+
+  <div class="accordion" id="faqAccordion">
+    <div class="accordion-item fade-up" *ngFor="let item of faqItems; let i = index" [class.animate-active]="visible[i+1]">
+      <h2 class="accordion-header" [id]="'faqHeading' + i">
+        <button
+          class="accordion-button"
+          type="button"
+          data-bs-toggle="collapse"
+          [attr.data-bs-target]="'#faq' + i"
+          aria-expanded="false"
+          [attr.aria-controls]="'faq' + i"
+        >
+          {{ i + 1 }}. {{ item.question | translate }}
+        </button>
+      </h2>
+      <div
+        [id]="'faq' + i"
+        class="accordion-collapse collapse"
+        [class.show]="i === 0"
+        [attr.aria-labelledby]="'faqHeading' + i"
+        data-bs-parent="#faqAccordion"
+      >
+        <div class="accordion-body">
+          {{ item.answer | translate }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

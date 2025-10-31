@@ -1,0 +1,328 @@
+  @import '../../../plan-core/styles/day50-challenge/challenge-variables';
+  @import '../../../plan-core/styles/day50-challenge/challenge-mixins';
+
+  // Hero Section
+  .hero {
+    padding: 3rem 0;
+
+    .header-content {
+      margin-top: 3em;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: color-mix(in srgb, $challenge-text, transparent 30%);
+      line-height: 1.6;
+    }
+
+    .text-accent {
+      color: $challenge-accent;
+    }
+
+    .btn-primary {
+      @include challenge-button($challenge-accent);
+    }
+
+    .btn-outline-primary {
+      @include challenge-button(transparent, $challenge-accent);
+      border: 2px solid $challenge-accent;
+
+      &:hover {
+        background: $challenge-accent;
+        color: $challenge-white;
+      }
+    }
+  }
+
+  .hero .hero-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero .hero-stats .stat-item {
+    text-align: center;
+  }
+
+  .hero .hero-stats .stat-item .stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $challenge-accent;
+    line-height: 1;
+  }
+
+  .hero .hero-stats .stat-item .stat-label {
+    display: block;
+    font-size: 0.9rem;
+    color: color-mix(in srgb, $challenge-text, transparent 30%);
+    margin-top: 0.5rem;
+  }
+
+
+  .hero-visual {
+    position: relative;
+    background-color: transparent;
+
+    .hero-img {
+      max-width: 80%;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+  }
+
+  .hero-visual {
+    position: relative;
+    display: inline-block;
+
+    .golden-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.5) 0%, transparent 70%);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: spinRays 12s linear infinite;
+      z-index: 1;
+    }
+
+    .hero-img {
+      position: relative;
+      z-index: 2;
+    }
+  }
+
+  @keyframes spinRays {
+    0% {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+
+
+  $particles: 50;
+  $width: 500;
+  $height: 500;
+
+  // Create the explosion...
+  $box-shadow: (
+  );
+  $box-shadow2: (
+  );
+
+  @for $i from 0 through $particles {
+    $box-shadow: $box-shadow,
+      random($width)-$width / 2 + px random($height)-$height / 1.2 + px hsl(random(360), 100, 50);
+    $box-shadow2: $box-shadow2, 0 0 #fff
+  }
+
+  @mixin keyframes ($animationName) {
+    @-webkit-keyframes #{$animationName} {
+      @content;
+    }
+
+    @-moz-keyframes #{$animationName} {
+      @content;
+    }
+
+    @-o-keyframes #{$animationName} {
+      @content;
+    }
+
+    @-ms-keyframes #{$animationName} {
+      @content;
+    }
+
+    @keyframes #{$animationName} {
+      @content;
+    }
+  }
+
+  @mixin animation-delay ($settings) {
+    -moz-animation-delay: $settings;
+    -webkit-animation-delay: $settings;
+    -o-animation-delay: $settings;
+    -ms-animation-delay: $settings;
+    animation-delay: $settings;
+  }
+
+  @mixin animation-duration ($settings) {
+    -moz-animation-duration: $settings;
+    -webkit-animation-duration: $settings;
+    -o-animation-duration: $settings;
+    -ms-animation-duration: $settings;
+    animation-duration: $settings;
+  }
+
+  @mixin animation ($settings) {
+    -moz-animation: $settings;
+    -webkit-animation: $settings;
+    -o-animation: $settings;
+    -ms-animation: $settings;
+    animation: $settings;
+  }
+
+  @mixin transform ($settings) {
+    transform: $settings;
+    -moz-transform: $settings;
+    -webkit-transform: $settings;
+    -o-transform: $settings;
+    -ms-transform: $settings;
+  }
+
+
+  .pyro>.before,
+  .pyro>.after {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    top: 20px;
+    border-radius: 50%;
+    box-shadow: $box-shadow2;
+    @include animation((1s bang ease-out infinite backwards, 1s gravity ease-in infinite backwards, 5s position linear infinite backwards));
+  }
+
+  .pyro>.after {
+    @include animation-delay((1.25s, 1.25s, 1.25s));
+    @include animation-duration((1.25s, 1.25s, 6.25s));
+  }
+
+  @include keyframes(bang) {
+    to {
+      box-shadow: $box-shadow;
+    }
+  }
+
+  @include keyframes(gravity) {
+    to {
+      @include transform(translateY(200px));
+      opacity: 0;
+    }
+  }
+
+  @include keyframes(position) {
+
+    0%,
+    19.9% {
+      margin-top: 10%;
+      margin-left: 40%;
+    }
+
+    20%,
+    39.9% {
+      margin-top: 40%;
+      margin-left: 30%;
+    }
+
+    40%,
+    59.9% {
+      margin-top: 20%;
+      margin-left: 70%
+    }
+
+    60%,
+    79.9% {
+      margin-top: 30%;
+      margin-left: 20%;
+    }
+
+    80%,
+    99.9% {
+      margin-top: 30%;
+      margin-left: 80%;
+    }
+  }
+
+  .prize-timeline {
+    background: radial-gradient(circle at center, #1c1c1c, #0f2027);
+    color: $challenge-white;
+
+    .glow-text {
+      text-shadow: 0 0 10px $challenge-accent;
+      animation: pulse 2s infinite;
+    }
+
+    .timeline-wrapper {
+      position: relative;
+      display: flex;
+      gap: 3rem;
+      overflow-x: auto;
+      padding: 2rem 0;
+    }
+
+    .timeline-node {
+      position: relative;
+      min-width: 220px;
+      text-align: center;
+
+      .node-circle {
+        width: 20px;
+        height: 20px;
+        background: $challenge-accent;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        box-shadow: 0 0 10px $challenge-accent;
+      }
+
+      .prize-card {
+        background: #fff;
+        color: #333;
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        animation: fadeInUp 1s ease forwards;
+      }
+
+      .prize-amount {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #007bff;
+        animation: glow 2s infinite;
+      }
+    }
+  }
+
+  .fade-right {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  .fade-left {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  .animate-active {
+    animation-fill-mode: forwards;
+    animation-duration: 0.8s;
+    animation-timing-function: ease-out;
+  }
+
+  .fade-right.animate-active {
+    animation-name: fadeRightAnim;
+  }
+
+  .fade-left.animate-active {
+    animation-name: fadeLeftAnim;
+  }
+
+  @keyframes fadeRightAnim {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fadeLeftAnim {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }

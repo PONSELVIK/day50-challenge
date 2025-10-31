@@ -1,0 +1,197 @@
+  @import '../../../plan-core/styles/day50-challenge/challenge-variables';
+  @import '../../../plan-core/styles/day50-challenge/challenge-mixins';
+
+  .about .content .subtitle {
+      color: $challenge-accent;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+  }
+
+  .about .content h2 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+  }
+
+  .about .content p {
+      color: color-mix(in srgb, $challenge-text, transparent 30%);
+      margin-bottom: 2rem;
+  }
+
+  .about .content .features-list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 2.5rem;
+  }
+
+  .about .content .features-list li {
+      display: flex;
+      align-items: center;
+      padding-bottom: 1rem;
+      font-weight: 500;
+  }
+
+  .about .content .features-list li i {
+      font-size: 1.25rem;
+      color: $challenge-accent;
+      margin-right: 0.75rem;
+  }
+
+  .about .content .btn-primary {
+      background-color: $challenge-accent;
+      border-color: $challenge-accent;
+      color: var(--contrast-color);
+      padding: 0.75rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+  }
+
+  .about .content .btn-primary:hover {
+      background-color: color-mix(in srgb, $challenge-accent, black 10%);
+      border-color: color-mix(in srgb, $challenge-accent, black 10%);
+      transform: translateY(-2px);
+  }
+
+  .about .image-composition {
+      position: relative;
+      padding: 2rem;
+  }
+
+  @media (max-width: 768px) {
+      .about .image-composition {
+          padding: 1rem;
+      }
+  }
+
+  .about .image-composition .image-main {
+      position: relative;
+      z-index: 2;
+  }
+
+  .about .image-composition .image-main img {
+      border-radius: 8px;
+      box-shadow: 0 15px 40px color-mix(in srgb, $challenge-accent, transparent 85%);
+      border: 5px solid color-mix(in srgb, $challenge-accent, transparent 70%);
+  }
+
+  .about .image-composition .image-secondary {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 45%;
+      z-index: 3;
+  }
+
+  .about .image-composition .image-secondary img {
+      border-radius: 8px;
+      border: 5px solid color-mix(in srgb, $challenge-accent, transparent 70%);
+      box-shadow: 0 10px 30px color-mix(in srgb, $challenge-accent, transparent 80%);
+  }
+
+  .about .image-composition .stats-card {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 4;
+      background: $challenge-neutral;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px color-mix(in srgb, $challenge-primary, transparent 90%);
+      display: flex;
+      gap: 2rem;
+  }
+
+  @media (max-width: 576px) {
+      .about .image-composition .stats-card {
+          padding: 1rem;
+          gap: 1rem;
+          flex-direction: column;
+      }
+  }
+
+  .about .image-composition .stats-card .stats-item {
+      text-align: center;
+  }
+
+  .about .image-composition .stats-card .stats-item h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: $challenge-accent;
+      margin: 0;
+      line-height: 1;
+  }
+
+  @media (max-width: 992px) {
+      .about .image-composition .stats-card .stats-item h3 {
+          font-size: 2rem;
+      }
+  }
+
+  .about .image-composition .stats-card .stats-item p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: color-mix(in srgb, $challenge-primary, transparent 40%);
+      font-weight: 500;
+      margin-top: 0.5rem;
+  }
+
+  .about .image-composition::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      height: 90%;
+      background-color: color-mix(in srgb, $challenge-accent, transparent 95%);
+      border-radius: 12px;
+      z-index: 1;
+  }
+
+  .fade-left,
+  .fade-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 0.8s ease-out;
+  }
+
+  .fade-left {
+      transform: translateX(-40px);
+  }
+
+  .animate-active {
+      opacity: 1 !important;
+      transform: translateX(0) !important;
+  }
+
+  .about .stats-card {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease-out;
+  }
+
+  .about .image-composition.animate-active .stats-card {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.3s;
+  }
+
+  ::ng-deep .custom-dialog-container {
+  display: flex;
+  flex-direction: column;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: $challenge-primary;
+}
+
+::ng-deep .custom-dialog-container .mat-dialog-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px;
+  max-height: 70vh; // Adjust based on header/footer
+}

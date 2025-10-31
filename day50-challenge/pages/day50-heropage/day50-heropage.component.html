@@ -1,0 +1,61 @@
+<section class="hero">
+    <div class="container">
+        <div class="d-flex row align-items-center justify-content-between mt-3">
+
+            <!-- Hero Text -->
+            <div class="col-lg-6 col-md-12 text-center text-lg-start mb-4 mb-lg-0 header-content fade-right" #heroText
+                [class.animate-active]="visible[0]">
+                <h4 class=" b-3">
+
+                    {{ 'HERO.PRESENTER' | translate }} <br />
+                    <span class="display-4 fw-bold text-accent">
+                        {{ 'HERO.TITLE' | translate }}
+                    </span>
+                </h4>
+                <p class="my-4">{{ 'HERO.DESCRIPTION' | translate }}</p>
+                <!-- Transform your preparation in just 50 days with structured learning,
+                        mentorship, and inspiring challenges that bring out your best. -->
+
+
+
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start my-5">
+                    <button class="btn btn-primary px-4 py-2" (click)="fetchData()">{{ 'BUTTON.REGISTER' | translate
+                        }}</button>
+                    <button class="btn btn-outline-primary px-4 py-2" (click)="openDialog()">{{ 'BUTTON.ENQUIRE' |
+                        translate }}</button>
+                </div>
+
+
+                <!-- Stats -->
+                <div class="hero-stats d-flex flex-wrap justify-content-center justify-content-lg-start">
+                    <div class="stat-item">
+                        <span class="stat-number">{{ 'STATS.FEES' | translate }}</span>
+                        <span class="stat-label">{{ 'STATS.FEES_LABEL' | translate }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">{{ 'STATS.DATE' | translate }}</span>
+                        <span class="stat-label">{{ 'STATS.DATE_LABEL' | translate }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">{{ 'STATS.TIME' | translate }}</span>
+                        <span class="stat-label">{{ 'STATS.TIME_LABEL' | translate }}</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Hero Image -->
+            <div class="col-12 col-md-10 col-lg-6 mx-auto fade-left" #heroImage [class.animate-active]="visible[1]">
+                <div class="hero-visual text-center">
+                    <div class="pyro">
+                        <div class="before"></div>
+                        <div class="after"></div>
+                    </div>
+                    <div class="golden-bg"></div>
+                    <img src="assets/img/day-50/bumper.png" alt="Bumper Prize Trophy"
+                        class="img-fluid hero-img glow-effect">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

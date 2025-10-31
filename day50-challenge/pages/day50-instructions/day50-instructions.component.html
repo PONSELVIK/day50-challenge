@@ -1,0 +1,65 @@
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-lg-6" #instImage>
+            <div class="feature-showcase fade-left" [class.animate-active]="visible[0]">
+                <img src="assets/img/day-50/illustration.webp" alt="Creative Process" class="img-fluid">
+            </div>
+        </div>
+
+        <div class="col-lg-6" #instContent>
+            <div class="feature-content fade-right" [class.animate-active]="visible[1]">
+                <div class="InstructionSecPg">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <!-- <div class="TpcHdng mb-4">
+                                <div class="container">
+                                    <ul class="nav nav-pills btcentcls">
+                                        <li class="nav-item">
+                                            <a class="nav-link" [ngClass]="{ active: activeTab1 === 'instuc1' }"
+                                                (click)="instuc1('instuc1')" data-toggle="tab">வழிமுறைகள்</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" [ngClass]="{ active: activeTab1 === 'instuc2' }"
+                                                (click)="instuc2('instuc2')" data-toggle="tab">INSTRUCTIONS</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div> -->
+                            <div class="TpcHdng">
+                                <h3>{{ 'INSTRUCTIONS.GUIDELINES_TITLE' | translate }}</h3>
+                            </div>
+                            <div class="instructions-scroll">
+
+                                <ul class="ExmSecInst mb-0 list-unstyled">
+                                    <li *ngFor="let rule of guidelines">
+                                        <i class="fa fa-hand-o-right right me-2" aria-hidden="true"></i>
+                                        <span [innerHTML]="rule"></span>
+                                    </li>
+                                </ul>
+
+                                <div class="cntcls text-center">
+                                    <dt><span class="lstcont">{{ contactTitle }} <i class="fa-solid fa-phone"></i>
+                                            :</span>
+                                    </dt>
+                                    <dd class="numcls">{{ contactNumbers }}</dd>
+                                </div>
+
+                                <div class="TpcHdng">
+                                    <h3>{{ 'INSTRUCTIONS.GENERAL_TITLE' | translate }}</h3>
+                                </div>
+
+                                <ul class="ExmSecInst pb-3 list-unstyled">
+                                    <li *ngFor="let item of general">
+                                        <i class="fa fa-hand-o-right right me-2" aria-hidden="true"></i>
+                                        <span [innerHTML]="item"></span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

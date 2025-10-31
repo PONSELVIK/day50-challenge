@@ -1,0 +1,68 @@
+  @import '../../../../plan-core/styles/day50-challenge/challenge-variables';
+  @import '../../../../plan-core/styles/day50-challenge/challenge-mixins';
+
+  .demo-dialog-container {
+      background: linear-gradient(135deg, #1F3345, #2c445a);
+      margin: auto;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 600px;
+
+      @media (max-width: 576px) {
+          padding: 1rem;
+      }
+
+      .dialog-title {
+          font-size: 1.4rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          text-align: center;
+
+          span.ready-text {
+              color: $challenge-text; // white
+          }
+
+          span.demo-text {
+              color: $challenge-accent; // accent color
+          }
+
+          @media (max-width: 576px) {
+              font-size: 1.2rem;
+          }
+      }
+
+      .text-accent {
+          color: $challenge-accent;
+      }
+
+      p,
+      ul,
+      label {
+          font-size: 0.9rem;
+          color: #fff;
+
+          @media (max-width: 576px) {
+              font-size: 0.85rem;
+          }
+      }
+
+      .d-flex.justify-content-between {
+          flex-wrap: wrap; // allow buttons to stack on small screens
+          gap: 0.5rem;
+      }
+
+      .submit-btn {
+          background-color: $challenge-accent;
+          color: $challenge-text;
+          border-color: $challenge-accent;
+
+      }
+
+      .submit-btn,
+      .btn-outline-light {
+          flex: 1 1 45%; // responsive width
+          min-width: 120px;
+      }
+
+
+  }

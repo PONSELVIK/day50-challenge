@@ -1,0 +1,205 @@
+@import '../../../plan-core/styles/day50-challenge/challenge-variables';
+@import '../../../plan-core/styles/day50-challenge/challenge-mixins';
+
+section,
+.section {
+    color: $challenge-text;
+    padding: 60px 0;
+    scroll-margin-top: 90px;
+    overflow: clip;
+}
+
+.section-title {
+    text-align: center;
+    padding-bottom: 60px;
+
+    h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: $challenge-accent;
+    }
+
+    p {
+        margin-bottom: 0;
+        color: $challenge-text;
+    }
+}
+
+.services {
+    .service-card {
+        background: $challenge-surface;
+        color: $challenge-text;
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        position: relative;
+        height: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        border: 1px solid color-mix(in srgb, $challenge-surface, transparent 92%);
+        transition: all 0.3s ease;
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: color-mix(in srgb, $challenge-surface, transparent 70%);
+        }
+
+        h4 {
+            margin-bottom: 15px;
+            font-size: 24px;
+            font-weight: 700;
+            color: $challenge-accent;
+            transition: color 0.3s ease;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2.5rem;
+
+            li {
+                display: flex;
+                align-items: center;
+                text-align: left;
+                padding-bottom: 1rem;
+                font-weight: 500;
+
+                i {
+                    font-size: 1.25rem;
+                    color: $challenge-accent;
+                    margin-right: 0.75rem;
+                }
+            }
+        }
+    }
+
+    .services-cta {
+        background: linear-gradient(135deg, $challenge-accent, color-mix(in srgb, $challenge-accent, $challenge-primary 3%));
+        border-radius: 24px;
+        padding: 50px 40px;
+        border: 1px solid color-mix(in srgb, $challenge-primary, transparent 85%);
+        text-align: center;
+
+        h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: $challenge-accent;
+        }
+
+        p {
+            font-size: 16px;
+            color: color-mix(in srgb, $challenge-primary, transparent 30%);
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-inline: auto;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, $challenge-primary, color-mix(in srgb, $challenge-primary, #8b5cf6 30%));
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            font-size: 16px;
+            color: $challenge-accent;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(54, 144, 231, 0.3);
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 35px rgba(54, 144, 231, 0.4);
+            }
+        }
+    }
+}
+
+
+@keyframes slideInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-active {
+    animation-duration: 0.8s;
+    animation-fill-mode: forwards;
+}
+
+.animate-left.animate-active {
+    animation-name: slideInLeft;
+}
+
+.animate-right.animate-active {
+    animation-name: slideInRight;
+}
+
+
+// Responsive Tweaks
+@media (max-width: 768px) {
+
+    section,
+    .section {
+        scroll-margin-top: 66px;
+    }
+
+    .services {
+        .service-card {
+            padding: 30px 25px;
+            margin-bottom: 20px;
+
+            h4 {
+                font-size: 20px;
+            }
+
+            .features-list li {
+                font-size: 15px;
+            }
+        }
+
+        .services-cta {
+            padding: 40px 30px;
+
+            h3 {
+                font-size: 24px;
+            }
+
+            p {
+                font-size: 15px;
+            }
+        }
+    }
+}

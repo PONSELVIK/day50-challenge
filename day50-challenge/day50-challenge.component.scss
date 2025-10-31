@@ -1,0 +1,22 @@
+  @import '../plan-core/styles/day50-challenge/challenge-variables';
+  @import '../plan-core/styles/day50-challenge/challenge-mixins';
+
+  .challenge_background {
+    @include challenge-gradient($challenge-primary, $challenge-dark);
+    color: $challenge-white;
+
+  }
+
+  .top-margin {
+    margin-top: 116px;
+  }
+
+  .btn-outline-primary {
+    color: $challenge-accent;
+    border: 2px solid $challenge-accent;
+
+    &:hover {
+      background: $challenge-accent;
+      color: $challenge-white;
+    }
+  }

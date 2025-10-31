@@ -1,0 +1,35 @@
+  @import '../../../plan-core/styles/day50-challenge/challenge-variables';
+  @import '../../../plan-core/styles/day50-challenge/challenge-mixins';
+
+  .evntscls {
+      text-align: center;
+      font-size: 30px;
+      color: $challenge-accent;
+      margin-top: 25px;
+      font-weight: 600;
+  }
+
+  .evntsimg {
+      border-radius: 5px;
+      // border: 1px solid #c9c9c9;
+      border: 3px solid $challenge-primary;
+      // box-shadow: -1px 1px 0 5px #fff;
+      padding: 5px;
+      margin: 35px 20px;
+
+  }
+
+  .mrgbtcls {
+      margin-bottom: 20px;
+  }
+
+  .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+  }
+
+  .animate-active {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+  }

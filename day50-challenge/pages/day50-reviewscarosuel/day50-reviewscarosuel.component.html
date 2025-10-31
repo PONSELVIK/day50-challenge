@@ -1,0 +1,39 @@
+<div class="testimonial-section text-center">
+  <div class="container">
+    <h2 class="mb-5 text-white  fade-up" #testimonialHeading [class.animate-active]="visible[0]">
+      Happy <span class="text-warning">Student</span> Testimonials
+    </h2>
+
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div *ngFor="let testimonial of testimonials; let i = index" class="carousel-item  scale-in"
+          [class.animate-active]="visible[1]" [class.active]="i === 0">
+          <div class="testimonial-card mx-auto" style="max-width: 700px;">
+            <div class="d-flex align-items-center justify-content-center">
+              <div class="rounded-circle testimonial-image text-white d-flex align-items-center justify-content-center"
+                style="width:50px; height:50px;">
+                {{ testimonial.initial }}
+              </div>
+              <div class="ms-3 text-start">
+                <h6 class="mb-0">{{ testimonial.name }}</h6>
+                <small>{{ testimonial.role }}</small>
+              </div>
+            </div>
+            <p class="testimonial-text mt-3">
+              "{{ testimonial.text }}"
+            </p>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next carousel-buttoon" type="button" data-bs-target="#testimonialCarousel"
+        data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</div>

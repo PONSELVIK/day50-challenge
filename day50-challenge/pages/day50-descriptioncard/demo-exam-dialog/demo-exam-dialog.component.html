@@ -1,0 +1,38 @@
+<div class="demo-dialog-container shadow-lg">
+    <div class="text-center mb-3">
+        <h2 class="dialog-title fw-bold text-uppercase">
+            <span class="me-2">🚀</span>
+            <span class="ready-text me-2">Ready for Your</span>
+            <span class="demo-text">Demo Exam?</span>
+        </h2>
+    </div>
+
+    <p class="text-light mb-3">
+        To start the demo exam, please provide your phone number. We will:
+    </p>
+    <ul class="text-light mb-4 ps-3">
+        <li>Notify you about the demo exam schedule</li>
+        <li>Send OTP for secure verification</li>
+        <li>Provide updates and reminders about your progress</li>
+    </ul>
+
+    <div class="mb-3">
+        <label class="form-label text-accent">Your Name</label>
+        <input type="text" class="form-control rounded-pill" [(ngModel)]="name" placeholder="Your Name" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label text-accent">Mobile Number</label>
+        <input type="tel" class="form-control rounded-pill" [(ngModel)]="phone" maxlength="10" pattern="[0-9]{10}"
+            placeholder="Your Mobile" (keypress)="allowOnlyNumbers($event)" />
+    </div>
+
+    <div *ngIf="error" class="text-danger text-center small mb-3">{{ error }}</div>
+
+    <div class="d-flex justify-content-between mt-5">
+        <button class="btn btn-outline-light rounded-pill" (click)="cancel()">Cancel</button>
+        <button class="submit-btn rounded-pill" (click)="submit()" [disabled]="loading">
+            Send OTP
+        </button>
+    </div>
+</div>

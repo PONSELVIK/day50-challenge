@@ -1,0 +1,38 @@
+<section class="services section">
+
+  <!-- Section Title -->
+  <div class="container section-title">
+    <h2>{{ 'SERVICES.TITLE' | translate }}</h2>
+    <p>{{ 'SERVICES.SUBTITLE' | translate }}</p>
+  </div>
+
+  <div class="container">
+
+    <div class="row gy-4">
+      <!-- Left Card -->
+      <div class="col-lg-6 col-md-6 col-sm-12" #cardLeft>
+        <div class="service-card animate-left" [class.animate-active]="visible[0]">
+          <h4>{{ 'SERVICES.CARD1.TITLE' | translate }}</h4>
+          <ul class="features-list">
+            <li *ngFor="let item of card1Features">
+              <i class="bi bi-check-circle-fill"></i><span [innerHTML]="item"></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Card -->
+      <div class="col-lg-6 col-md-6 col-sm-12" #cardRight>
+        <div class="service-card animate-right" [class.animate-active]="visible[1]">
+          <h4>{{ 'SERVICES.CARD2.TITLE' | translate }}</h4>
+          <ul class="features-list">
+            <li *ngFor="let item of card2Features">
+              <i class="bi bi-check-circle-fill"></i><span [innerHTML]="item"></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

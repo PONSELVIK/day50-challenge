@@ -1,0 +1,47 @@
+<section class="about section">
+
+  <div class="container">
+
+    <div class="row gy-5 align-items-center justify-content-center">
+
+      <div class="col-lg-5" #aboutText>
+        <div class="content fade-left" [class.animate-active]="visible[0]">
+          <h6 class="subtitle text-center text-lg-start">{{ 'DESCRIPTION.SUBTITLE' | translate }}</h6>
+          <h2>{{ 'DESCRIPTION.TITLE' | translate }}</h2>
+          <p>{{ 'DESCRIPTION.TEXT' | translate }}</p>
+
+          <ul class="features-list mx-auto">
+            <li *ngFor="let feature of features">
+              <i class="bi bi-check-circle-fill me-2"></i><span>{{ feature }}</span>
+            </li>
+          </ul>
+
+          <button class="btn btn-primary d-block mx-auto d-lg-inline-block" (click)="onDemoClick()">
+            {{ 'DESCRIPTION.BUTTON' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7 text-center" #aboutImage>
+        <div class="image-composition fade-right" [class.animate-active]="visible[1]">
+          <div class="image-main">
+            <img src="assets/img/day-50/about-1.JPG" alt="Modern office with a team working" class="img-fluid"
+              loading="lazy">
+          </div>
+          <div class="image-secondary">
+            <img src="assets/img/day-50/about-2.JPG" alt="Collaborative discussion" class="img-fluid" loading="lazy">
+          </div>
+          <div class="stats-card">
+            <div class="stats-item" *ngFor="let stat of stats">
+              <h3>{{ stat.NUMBER }}</h3>
+              <p>{{ stat.LABEL }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
